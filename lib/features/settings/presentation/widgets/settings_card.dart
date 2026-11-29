@@ -20,6 +20,10 @@ class SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(padding: padding, child: child);
+    return GlassCard(
+      padding: padding,
+      tint: AppColors.cardTint(context.colorScheme.brightness),
+      child: child,
+    );
   }
 }

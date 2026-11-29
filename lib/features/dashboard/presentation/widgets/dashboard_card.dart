@@ -50,6 +50,7 @@ class DashboardCard extends StatelessWidget {
           ? DashboardCorner.desktopCard
           : DashboardCorner.mobileCard,
       shadows: DashboardShadows.e1(context),
+      tint: AppColors.cardTint(context.colorScheme.brightness),
       onTap: onTap,
       semanticLabel: semanticLabel,
       child: child,

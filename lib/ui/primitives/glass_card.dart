@@ -1,11 +1,9 @@
-import 'dart:ui';
-
 import 'package:flutter/widgets.dart';
 import 'package:lextari/ui/tokens/app_colors.dart';
 import 'package:lextari/ui/tokens/app_tokens.dart';
 import 'package:prism_ui/prism_ui.dart';
 
-/// A translucent surface that blurs the page behind it.
+/// A translucent surface with a soft tint and gradient.
 ///
 /// Every card in the app uses this surface so the Botanical Glass treatment
 /// stays consistent between screens and between light and dark themes.
@@ -16,14 +14,13 @@ class GlassCard extends StatelessWidget {
     super.key,
     this.padding = EdgeInsets.zero,
     this.borderRadius = AppRadii.card,
-    this.blur = 20,
     this.tint,
     this.onTap,
     this.semanticLabel,
     this.shadows,
   });
 
-  /// Content placed inside the glass.
+  /// Content placed inside the card.
   final Widget child;
 
   /// Inner padding applied around [child].
@@ -31,9 +28,6 @@ class GlassCard extends StatelessWidget {
 
   /// Corner radius of the card.
   final double borderRadius;
-
-  /// Blur strength applied to the backdrop behind the card.
-  final double blur;
 
   /// Optional colour overlay replacing the theme fill.
   final Color? tint;
@@ -54,8 +48,9 @@ class GlassCard extends StatelessWidget {
     final radius = BorderRadius.circular(borderRadius);
     final content = Padding(padding: padding, child: child);
     final fill = tint ?? _fillOf(scheme, dark: dark);
-    final topAlpha = (fill.a + 0.08).clamp(0.0, 1.0);
-    final bottomAlpha = (fill.a - 0.10).clamp(0.0, 1.0);
+    final tinted = tint != null;
+    final topAlpha = tinted ? fill.a : (fill.a + 0.08).clamp(0.0, 1.0);
+    final bottomAlpha = tinted ? fill.a : (fill.a - 0.10).clamp(0.0, 1.0);
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -79,18 +74,20 @@ class GlassCard extends StatelessWidget {
               child: content,
             ),
     );
-    final glass = ClipRRect(
-      borderRadius: radius,
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: surface,
-      ),
-    );
+    final glass = ClipRRect(borderRadius: radius, child: surface);
     return Semantics(
       container: true,
       label: semanticLabel,
       child: Container(
         decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              AppColors.white.withValues(alpha: AppOpacity.whisper),
+              AppColors.transparent,
+            ],
+          ),
           borderRadius: radius,
           boxShadow:
               shadows ?? (dark ? AppShadows.cardDark : AppShadows.cardLight),

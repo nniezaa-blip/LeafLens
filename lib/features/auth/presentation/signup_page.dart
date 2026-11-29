@@ -7,6 +7,7 @@ import 'package:lextari/core/utils/validators.dart';
 import 'package:lextari/features/auth/domain/auth_actions.dart';
 import 'package:lextari/ui/ui.dart';
 import 'package:lextari/widgets/app_text_field.dart';
+import 'package:lextari/widgets/logo_watermark.dart';
 
 extension on BuildContext {
   TextStyle get signUpTitleStyle => TextStyle(
@@ -134,57 +135,66 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     return PrismScaffold(
       bar: const EmptyBar(),
       backgroundColor: context.colorScheme.surface,
-      body: SafeArea(
-        child: Center(
-          child: Form(
-            key: _formKey,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Center(child: _SignUpHeader()),
-                  _GoogleSignUpButton(
-                    loading: _loading,
-                    onPressed: _handleGoogleSignUp,
+      body: Stack(
+        children: [
+          const Positioned.fill(child: LogoWatermark()),
+          SafeArea(
+            child: Center(
+              child: Form(
+                key: _formKey,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Center(child: _SignUpHeader()),
+                      _GoogleSignUpButton(
+                        loading: _loading,
+                        onPressed: _handleGoogleSignUp,
+                      ),
+                      const _OrDivider(),
+                      _NameField(controller: _nameCtrl),
+                      const SizedBox(height: 12),
+                      _EmailField(controller: _emailCtrl),
+                      const SizedBox(height: 12),
+                      _PhoneField(controller: _phoneCtrl),
+                      const SizedBox(height: 12),
+                      _PasswordField(
+                        controller: _passwordCtrl,
+                        obscure: _obscurePassword,
+                        onToggle: () => setState(
+                          () => _obscurePassword = !_obscurePassword,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      _TermsCheckbox(
+                        agreed: _agreeToTerms,
+                        onChanged: (v) {
+                          setState(() {
+                            _agreeToTerms = v;
+                            _termsError = null;
+                          });
+                        },
+                        error: _termsError,
+                      ),
+                      if (_formError != null) ...[
+                        const SizedBox(height: 12),
+                        _FormErrorBanner(message: _formError!),
+                      ],
+                      const SizedBox(height: 20),
+                      _SignUpButton(
+                        loading: _loading,
+                        onPressed: _handleSignUp,
+                      ),
+                      const SizedBox(height: 16),
+                      const _LoginRow(),
+                    ],
                   ),
-                  const _OrDivider(),
-                  _NameField(controller: _nameCtrl),
-                  const SizedBox(height: 12),
-                  _EmailField(controller: _emailCtrl),
-                  const SizedBox(height: 12),
-                  _PhoneField(controller: _phoneCtrl),
-                  const SizedBox(height: 12),
-                  _PasswordField(
-                    controller: _passwordCtrl,
-                    obscure: _obscurePassword,
-                    onToggle: () =>
-                        setState(() => _obscurePassword = !_obscurePassword),
-                  ),
-                  const SizedBox(height: 20),
-                  _TermsCheckbox(
-                    agreed: _agreeToTerms,
-                    onChanged: (v) {
-                      setState(() {
-                        _agreeToTerms = v;
-                        _termsError = null;
-                      });
-                    },
-                    error: _termsError,
-                  ),
-                  if (_formError != null) ...[
-                    const SizedBox(height: 12),
-                    _FormErrorBanner(message: _formError!),
-                  ],
-                  const SizedBox(height: 20),
-                  _SignUpButton(loading: _loading, onPressed: _handleSignUp),
-                  const SizedBox(height: 16),
-                  const _LoginRow(),
-                ],
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

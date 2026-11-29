@@ -155,6 +155,7 @@ class AppOpacity {
   static const double whisper = 0.08;
   static const double thumb = 0.2;
   static const double soft = 0.4;
+  static const double cardFill = 0.3;
   static const double muted = 0.5;
   static const double faded = 0.6;
   static const double strong = 0.7;
@@ -257,6 +258,7 @@ class AppBotanical {
   static const double glowLarge = 380;
   static const double glowXLarge = 460;
   static const double glowSmall = 260;
+  static const double centerGlowSize = 520;
   static const double glowBlur = 70;
   static const double glowAlpha = 0.22;
   static const double glowAlphaDark = 0.06;
@@ -264,6 +266,8 @@ class AppBotanical {
   static const double glowAlphaSecondaryDark = 0.04;
   static const double glowAlphaAccent = 0.28;
   static const double glowAlphaAccentDark = 0.03;
+  static const double centerGlowAlpha = 0.14;
+  static const double centerGlowAlphaDark = 0.1;
 
   static const double glowTop = -140;
   static const double glowLeft = -90;
