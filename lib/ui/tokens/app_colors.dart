@@ -76,4 +76,12 @@ class AppColors {
     final color = brightness == Brightness.dark ? moss : lime;
     return color.withValues(alpha: AppOpacity.cardFill);
   }
+
+  /// The colour a botanical card reads as once its shadow and the page sit
+  /// behind the translucent [cardTint].
+  static Color cardSurface(Brightness brightness) {
+    return brightness == Brightness.dark
+        ? const Color(0xFF273E34)
+        : const Color(0xFFB9CDAF);
+  }
 }

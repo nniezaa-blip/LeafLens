@@ -105,7 +105,7 @@ class AppSizes {
   static const double onboardingPageHeight = 300;
   static const double refreshThreshold = 64;
   static const double pullGestureHeight = 88;
-  static const double dockScrollScaleMinimum = 0.8;
+  static const double dockScrollScaleMinimum = 0.95;
   static const double selectionMark = 20;
   static const double trendChartMinHeight = 360;
   static const double statsChromeHeight = 200;
