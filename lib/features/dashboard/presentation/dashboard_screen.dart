@@ -255,10 +255,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 HealthScoreCard(
                   score: health?.score ?? 0,
                   statusText: dashboard.statusText,
-                  gaugeColor: _healthColor(
-                    health?.status,
-                    isStale: dashboard.healthIsStale,
-                  ),
+                  gaugeColor: _healthColor(health?.status),
                   isStale: dashboard.healthIsStale,
                   hasData: health != null,
                   warningText: dashboard.safetyLockout
@@ -301,8 +298,8 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     );
   }
 
-  Color _healthColor(HealthStatus? status, {required bool isStale}) {
-    if (isStale || status == null) return context.colorScheme.onSurfaceVariant;
+  Color _healthColor(HealthStatus? status) {
+    if (status == null) return context.colorScheme.onSurfaceVariant;
     return switch (status) {
       HealthStatus.optimal || HealthStatus.moderate => AppColors.success,
       HealthStatus.caution => AppColors.warning,
