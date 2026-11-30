@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lextari/features/auth/providers/auth_providers.dart';
+import 'package:lextari/features/notifications/providers/push_providers.dart';
 
 final authActionsProvider = Provider<AuthActions>((ref) {
   return AuthActions(ref);
@@ -21,7 +23,16 @@ class AuthActions {
     return _ref.read(authRepositoryProvider).signInWithGoogle();
   }
 
-  Future<void> logout() {
-    return _ref.read(authRepositoryProvider).logout();
+  Future<void> logout() async {
+    final pushToken = _ref.read(pushTokenProvider);
+    if (pushToken != null) {
+      try {
+        await _ref.read(pushApiProvider).unregisterToken(pushToken);
+      } on Object catch (error) {
+        debugPrint('Push token unregister failed: $error');
+      }
+      _ref.read(pushTokenProvider.notifier).token = null;
+    }
+    await _ref.read(authRepositoryProvider).logout();
   }
 }
