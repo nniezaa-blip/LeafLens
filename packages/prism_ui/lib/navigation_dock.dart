@@ -321,6 +321,7 @@ class NavigationDock extends StatelessWidget {
     required this.onSelected,
     this.showSelectionBackground = true,
     this.compact = false,
+    this.compactScale = 1,
   });
 
   final List<NavigationDockDestination> destinations;
@@ -332,6 +333,9 @@ class NavigationDock extends StatelessWidget {
 
   /// Hides labels and uses the shorter icon-only bar.
   final bool compact;
+
+  /// The scale the bar settles at while [compact].
+  final double compactScale;
 
   static double heightOf(BuildContext context, {bool compact = false}) {
     if (compact) return _compactBarHeight;
@@ -349,41 +353,63 @@ class NavigationDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = heightOf(context, compact: compact);
-    final dock = Padding(
-      padding: EdgeInsets.fromLTRB(
-        _edgeMargin,
-        _shadowRoom,
-        _edgeMargin,
-        _bottomMarginOf(context),
-      ),
-      child: _HitSlop(
-        child: SizedBox(
-          height: height,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Flexible(
-                child: _HitSlop(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: destinations.length >= _fullWidthCount
-                          ? _widestPhone - _edgeMargin * 2
-                          : destinations.length * _maxItemExtent +
-                                _barPadding * 4,
-                    ),
-                    child: FloatingNavigationBar(
-                      destinations: destinations,
-                      selectedIndex: selectedIndex,
-                      onSelected: onSelected,
-                      showSelectionBackground: showSelectionBackground,
-                      showLabels: !compact,
+    final expandedHeight = heightOf(context);
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(end: compact ? 1 : 0),
+      duration: context.motionDuration(const Duration(milliseconds: 220)),
+      curve: Curves.easeOutCubic,
+      builder: (context, collapse, _) =>
+          _buildDock(context, expandedHeight, collapse),
+    );
+  }
+
+  Widget _buildDock(
+    BuildContext context,
+    double expandedHeight,
+    double collapse,
+  ) {
+    final height =
+        expandedHeight + (_compactBarHeight - expandedHeight) * collapse;
+    final scale = 1 + (compactScale - 1) * collapse;
+    final dock = Transform.scale(
+      scale: scale,
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          _edgeMargin,
+          _shadowRoom,
+          _edgeMargin,
+          _bottomMarginOf(context),
+        ),
+        child: _HitSlop(
+          child: SizedBox(
+            height: height,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Flexible(
+                  child: _HitSlop(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: destinations.length >= _fullWidthCount
+                            ? _widestPhone - _edgeMargin * 2
+                            : destinations.length * _maxItemExtent +
+                                  _barPadding * 4,
+                      ),
+                      child: FloatingNavigationBar(
+                        destinations: destinations,
+                        selectedIndex: selectedIndex,
+                        onSelected: onSelected,
+                        showSelectionBackground: showSelectionBackground,
+                        showLabels: !compact,
+                        labelPresence: 1 - collapse,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -896,6 +922,8 @@ class FloatingNavigationBar extends StatefulWidget {
     this.showSelectionBackground = true,
     this.swellsOnPress = true,
     this.showLabels = true,
+    this.labelPresence = 1,
+    this.trackColor,
   });
 
   final List<NavigationDockDestination> destinations;
@@ -905,6 +933,12 @@ class FloatingNavigationBar extends StatefulWidget {
 
   /// Whether each destination shows its label under the icon.
   final bool showLabels;
+
+  /// How much of the label row is visible, from 0 to 1.
+  final double labelPresence;
+
+  /// Optional fill for the bar track, used by tinted dock variants.
+  final Color? trackColor;
 
   /// Whether a press swells and stretches the bar itself.
   ///
@@ -1314,11 +1348,13 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
       style: LiquidGlassStyle.pill(colorScheme),
       glow: _touchGlow,
       child: Surface(
-        color: glass
-            ? SurfaceLevel.floatingOf(
-                colorScheme,
-              ).colorOf(colorScheme).withValues(alpha: 0.55)
-            : SurfaceLevel.floatingOf(colorScheme).colorOf(colorScheme),
+        color:
+            widget.trackColor ??
+            (glass
+                ? SurfaceLevel.floatingOf(
+                    colorScheme,
+                  ).colorOf(colorScheme).withValues(alpha: 0.55)
+                : SurfaceLevel.floatingOf(colorScheme).colorOf(colorScheme)),
         shape: AppShape.full,
         // Raw pointers rather than recognizers: a drag has nothing to win the
         // arena from, and a tap waiting on one lifts the lens late.
@@ -1378,6 +1414,7 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
                                 labelOverflows:
                                     labels[index].width * labelScale > room,
                                 showLabels: widget.showLabels,
+                                labelPresence: widget.labelPresence,
                                 onActivate: () => widget.onSelected(index),
                               ),
                             ),
@@ -1674,6 +1711,7 @@ class _FloatingBarItem extends StatefulWidget {
     required this.labelHeight,
     required this.labelOverflows,
     required this.showLabels,
+    required this.labelPresence,
     required this.onActivate,
   });
 
@@ -1693,6 +1731,7 @@ class _FloatingBarItem extends StatefulWidget {
   final double labelHeight;
   final bool labelOverflows;
   final bool showLabels;
+  final double labelPresence;
   final VoidCallback onActivate;
 
   @override
@@ -1716,6 +1755,7 @@ class _FloatingBarItemState extends State<_FloatingBarItem> {
     final color = widget.selected
         ? colorScheme.primary
         : colorScheme.onSurfaceVariant;
+    final presence = widget.labelPresence.clamp(0.0, 1.0);
     var tint = colorScheme.primary;
     if (widget.part == _LensPart.inside &&
         LiquidGlassScope.qualityOf(context) == LiquidGlassQuality.standard) {
@@ -1754,17 +1794,26 @@ class _FloatingBarItemState extends State<_FloatingBarItem> {
               color: color,
               fill: 1,
             ),
-            if (widget.showLabels) ...[
-              const SizedBox(height: _labelGap),
-              SizedBox(
-                height: widget.labelHeight,
-                child: Center(
-                  child: Text(
-                    widget.destination.label,
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
-                    style: widget.labelStyle?.copyWith(color: color),
+            if (widget.showLabels || presence > 0) ...[
+              SizedBox(height: _labelGap * presence),
+              ClipRect(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  heightFactor: presence,
+                  child: Opacity(
+                    opacity: presence,
+                    child: SizedBox(
+                      height: widget.labelHeight,
+                      child: Center(
+                        child: Text(
+                          widget.destination.label,
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style: widget.labelStyle?.copyWith(color: color),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

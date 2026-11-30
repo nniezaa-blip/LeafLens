@@ -18,7 +18,6 @@ class _DashboardShellState extends State<DashboardShell>
   int _previousIndex = 0;
   bool _isForward = true;
   bool _dockCompact = false;
-  double _dockScaleTarget = 1;
 
   static const _destinations = [
     NavigationDockDestination(glyph: AppGlyphs.sprout, label: 'Home'),
@@ -63,30 +62,22 @@ class _DashboardShellState extends State<DashboardShell>
     final metrics = notification.metrics;
     if (metrics.axis != Axis.vertical) return false;
     if (metrics.pixels <= 0) {
-      _setDockState(compact: false, scale: 1);
+      _setDockState(compact: false);
       return false;
     }
     if (notification is! ScrollUpdateNotification) return false;
     final delta = notification.scrollDelta ?? 0;
     if (delta > 0) {
-      _setDockState(
-        compact: true,
-        scale: AppSizes.dockScrollScaleMinimum,
-      );
+      _setDockState(compact: true);
     } else if (delta < 0) {
-      _setDockState(compact: false, scale: 1);
+      _setDockState(compact: false);
     }
     return false;
   }
 
-  void _setDockState({required bool compact, required double scale}) {
-    if (_dockCompact == compact && (_dockScaleTarget - scale).abs() < 0.001) {
-      return;
-    }
-    setState(() {
-      _dockCompact = compact;
-      _dockScaleTarget = scale;
-    });
+  void _setDockState({required bool compact}) {
+    if (_dockCompact == compact) return;
+    setState(() => _dockCompact = compact);
   }
 
   void _handleTap(int index) {
@@ -125,22 +116,12 @@ class _DashboardShellState extends State<DashboardShell>
         ),
         Align(
           alignment: Alignment.bottomCenter,
-          child: AnimatedSize(
-            duration: AppMotionTokens.segment,
-            curve: AppCurves.settle,
-            alignment: Alignment.bottomCenter,
-            child: AnimatedScale(
-              scale: _dockScaleTarget,
-              alignment: Alignment.bottomCenter,
-              duration: AppMotionTokens.segment,
-              curve: AppCurves.settle,
-              child: NavigationDock(
-                destinations: _destinations,
-                selectedIndex: currentIndex,
-                onSelected: _handleTap,
-                compact: _dockCompact,
-              ),
-            ),
+          child: NavigationDock(
+            destinations: _destinations,
+            selectedIndex: currentIndex,
+            onSelected: _handleTap,
+            compact: _dockCompact,
+            compactScale: AppSizes.dockScrollScaleMinimum,
           ),
         ),
       ],

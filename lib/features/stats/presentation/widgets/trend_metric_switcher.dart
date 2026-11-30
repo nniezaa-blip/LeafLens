@@ -26,6 +26,7 @@ class TrendMetricSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final trackColor = AppColors.cardSurface(context.colorScheme.brightness);
     return SizedBox(
       width: double.infinity,
       height: NavigationDock.heightOf(context),
@@ -34,6 +35,7 @@ class TrendMetricSwitcher extends StatelessWidget {
         selectedIndex: selected.index,
         onSelected: (index) => onChanged(TrendMetric.values[index]),
         swellsOnPress: false,
+        trackColor: trackColor,
       ),
     );
   }
