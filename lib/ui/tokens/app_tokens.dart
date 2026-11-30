@@ -105,6 +105,7 @@ class AppSizes {
   static const double onboardingPageHeight = 300;
   static const double refreshThreshold = 64;
   static const double pullGestureHeight = 88;
+  static const double dockScrollScaleMinimum = 0.8;
   static const double selectionMark = 20;
   static const double trendChartMinHeight = 360;
   static const double statsChromeHeight = 200;
@@ -163,6 +164,8 @@ class AppOpacity {
   static const double solid = 0.9;
   static const double glass = 0.62;
   static const double glassDark = 0.55;
+  static const double selectionLight = 0.08;
+  static const double selectionDark = 0.7;
 }
 
 /// Shared elevation levels.
