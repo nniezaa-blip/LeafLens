@@ -78,9 +78,7 @@ class HealthScoreCard extends StatelessWidget {
                 children: [
                   MiniGauge(
                     value: score / 100,
-                    color: isStale || !hasData
-                        ? scheme.onSurfaceVariant
-                        : gaugeColor,
+                    color: !hasData ? scheme.onSurfaceVariant : gaugeColor,
                     size: gaugeSize,
                   ),
                   const SizedBox(width: AppSpacing.s16),
