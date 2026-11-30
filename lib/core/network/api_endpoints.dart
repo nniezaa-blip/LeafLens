@@ -12,5 +12,7 @@ class ApiEndpoints {
   static const String linkDevice = '/api/v1/devices/link';
   static const String healthScore = '/api/health-score';
   static const String rpc = '/api/rpc';
+  static const String pushTokens = '/api/v1/push/tokens';
+  static const String pushPreferences = '/api/v1/push/preferences';
   static String telemetryHistory(String key) => '/api/telemetry/$key';
 }

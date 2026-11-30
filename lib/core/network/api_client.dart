@@ -72,6 +72,46 @@ class ApiClient {
     }
   }
 
+  /// Sends a PUT request to [path] with an optional JSON [body].
+  Future<Map<String, dynamic>> put(
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final uri = Uri.parse('$baseUrl$path');
+    try {
+      final response = await http
+          .put(
+            uri,
+            headers: _headers,
+            body: body != null ? jsonEncode(body) : null,
+          )
+          .timeout(AppConfig.requestTimeout);
+      return _handle(response);
+    } on TimeoutException {
+      throw const NetworkFailure();
+    }
+  }
+
+  /// Sends a DELETE request to [path] with an optional JSON [body].
+  Future<Map<String, dynamic>> delete(
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final uri = Uri.parse('$baseUrl$path');
+    try {
+      final response = await http
+          .delete(
+            uri,
+            headers: _headers,
+            body: body != null ? jsonEncode(body) : null,
+          )
+          .timeout(AppConfig.requestTimeout);
+      return _handle(response);
+    } on TimeoutException {
+      throw const NetworkFailure();
+    }
+  }
+
   /// POST without auth header (for login/register).
   Future<Map<String, dynamic>> postPublic(
     String path, {

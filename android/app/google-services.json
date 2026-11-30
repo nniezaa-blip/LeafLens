@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "968152468999",
+    "project_id": "lextari-3e532",
+    "storage_bucket": "lextari-3e532.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:968152468999:android:0b585fd15dc2bea06c24a2",
+        "android_client_info": {
+          "package_name": "com.lextari.lextari"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVXaJhDYIpnRlGvowGIZRdjnhfc6wdv2g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

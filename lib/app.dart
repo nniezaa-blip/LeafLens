@@ -43,6 +43,7 @@ class LextariApp extends ConsumerWidget {
                   managers: [
                     (child) => ConnectivityManager(child: child),
                     (child) => SessionManager(child: child),
+                    (child) => PushNotificationManager(child: child),
                     (child) => AppStateManager(child: child),
                     (child) => DashboardManager(child: child),
                   ],

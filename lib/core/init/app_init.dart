@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -15,7 +16,9 @@ Future<void> initApp() async {
   _initErrorHandlers();
   // 2. Load `.env` so configuration is available below.
   await AppConfig.load();
-  // 3. The session is restored by LextariApp once the provider scope exists.
+  // 3. Firebase powers Android push; other platforms skip it.
+  await _initFirebase();
+  // 4. The session is restored by LextariApp once the provider scope exists.
   _initNotifications();
   await _initStorage();
 }
@@ -30,6 +33,16 @@ void _initErrorHandlers() {
     debugPrint('Unhandled error: $error');
     return true;
   };
+}
+
+/// Initialises Firebase on Android for FCM.
+Future<void> _initFirebase() async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+  try {
+    await Firebase.initializeApp();
+  } on Object catch (error) {
+    debugPrint('Firebase initialization failed: $error');
+  }
 }
 
 /// Wires NotificationService to the root navigator key.
