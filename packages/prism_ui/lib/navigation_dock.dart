@@ -23,6 +23,7 @@ import 'liquid_glass.dart';
 
 const double _barHeight = 62;
 const double _barPadding = 4;
+const double _compactBarHeight = 50;
 const double _edgeMargin = 21;
 const double _shadowRoom = 8;
 const double _hitSlop = 8;
@@ -319,6 +320,7 @@ class NavigationDock extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelected,
     this.showSelectionBackground = true,
+    this.compact = false,
   });
 
   final List<NavigationDockDestination> destinations;
@@ -328,7 +330,11 @@ class NavigationDock extends StatelessWidget {
   /// Draws the moving lens behind the selected destination.
   final bool showSelectionBackground;
 
-  static double heightOf(BuildContext context) {
+  /// Hides labels and uses the shorter icon-only bar.
+  final bool compact;
+
+  static double heightOf(BuildContext context, {bool compact = false}) {
+    if (compact) return _compactBarHeight;
     return _barHeight +
         MediaQuery.textScalerOf(context).scale(_labelSize) -
         _labelSize;
@@ -343,7 +349,7 @@ class NavigationDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = heightOf(context);
+    final height = heightOf(context, compact: compact);
     final dock = Padding(
       padding: EdgeInsets.fromLTRB(
         _edgeMargin,
@@ -372,6 +378,7 @@ class NavigationDock extends StatelessWidget {
                       selectedIndex: selectedIndex,
                       onSelected: onSelected,
                       showSelectionBackground: showSelectionBackground,
+                      showLabels: !compact,
                     ),
                   ),
                 ),
@@ -887,12 +894,27 @@ class FloatingNavigationBar extends StatefulWidget {
     required this.selectedIndex,
     required this.onSelected,
     this.showSelectionBackground = true,
+    this.swellsOnPress = true,
+    this.showLabels = true,
   });
 
   final List<NavigationDockDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
   final bool showSelectionBackground;
+
+  /// Whether each destination shows its label under the icon.
+  final bool showLabels;
+
+  /// Whether a press swells and stretches the bar itself.
+  ///
+  /// The selection lens still moves and lifts when this is false, so a caller
+  /// can keep the glass motion without resizing the track.
+  final bool swellsOnPress;
+
+  /// The widest a bar of [count] destinations grows before it centers.
+  static double maxWidthFor(int count) =>
+      count * _maxItemExtent + _barPadding * 4;
 
   @override
   State<FloatingNavigationBar> createState() => _FloatingNavigationBarState();
@@ -1106,6 +1128,7 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
   }
 
   void _settleSwell(SpringDescription spring) {
+    if (!widget.swellsOnPress) return;
     final target = _cursor == null ? 0.0 : _hoverSwell;
     if (_pointer == null && _swell.target != target) {
       _swell.springTo(target, spring);
@@ -1140,7 +1163,9 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
       ..addPosition(event.timeStamp, event.localPosition);
     _hoverShow.springTo(0, _fadeSpring);
     _hoverAt.value = null;
-    _swell.springTo(1, _pressSpring);
+    if (widget.swellsOnPress) {
+      _swell.springTo(1, _pressSpring);
+    }
     _glowAt = event.localPosition;
     _glowSpread.jumpTo(0);
     _glow.springTo(1, _glowInSpring);
@@ -1169,7 +1194,9 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
     _release(commit: event is PointerUpEvent);
     _glow.springTo(0, _glowOutSpring);
     _glowSpread.springTo(1, _glowOutSpring);
-    _stretch.springTo(0, _pressSpring);
+    if (widget.swellsOnPress) {
+      _stretch.springTo(0, _pressSpring);
+    }
     if (_cursor != null) {
       _cursor = event.localPosition;
       _showHover();
@@ -1203,10 +1230,12 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
     final size = context.size!;
     final overshoot =
         localPosition.dx - localPosition.dx.clamp(0.0, size.width);
-    _stretch.springTo(
-      _rubberBand(overshoot, size.shortestSide * _pullLimit),
-      _trackSpring,
-    );
+    if (widget.swellsOnPress) {
+      _stretch.springTo(
+        _rubberBand(overshoot, size.shortestSide * _pullLimit),
+        _trackSpring,
+      );
+    }
     final position = _positionAt(localPosition);
     _lens.springTo(position, _followSpring);
     final index = _indexAt(position);
@@ -1348,6 +1377,7 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
                                 labelHeight: lineHeight,
                                 labelOverflows:
                                     labels[index].width * labelScale > room,
+                                showLabels: widget.showLabels,
                                 onActivate: () => widget.onSelected(index),
                               ),
                             ),
@@ -1410,6 +1440,9 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
         ),
       ),
     );
+    if (!widget.swellsOnPress) {
+      return bar;
+    }
     return AnimatedBuilder(
       animation: _barMotion,
       builder: (_, child) => _PressTransform(
@@ -1640,6 +1673,7 @@ class _FloatingBarItem extends StatefulWidget {
     required this.labelStyle,
     required this.labelHeight,
     required this.labelOverflows,
+    required this.showLabels,
     required this.onActivate,
   });
 
@@ -1658,6 +1692,7 @@ class _FloatingBarItem extends StatefulWidget {
   final TextStyle? labelStyle;
   final double labelHeight;
   final bool labelOverflows;
+  final bool showLabels;
   final VoidCallback onActivate;
 
   @override
@@ -1719,19 +1754,21 @@ class _FloatingBarItemState extends State<_FloatingBarItem> {
               color: color,
               fill: 1,
             ),
-            const SizedBox(height: _labelGap),
-            SizedBox(
-              height: widget.labelHeight,
-              child: Center(
-                child: Text(
-                  widget.destination.label,
-                  maxLines: 1,
-                  softWrap: false,
-                  overflow: TextOverflow.ellipsis,
-                  style: widget.labelStyle?.copyWith(color: color),
+            if (widget.showLabels) ...[
+              const SizedBox(height: _labelGap),
+              SizedBox(
+                height: widget.labelHeight,
+                child: Center(
+                  child: Text(
+                    widget.destination.label,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    style: widget.labelStyle?.copyWith(color: color),
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
         ),
       ),
@@ -1759,7 +1796,7 @@ class _FloatingBarItemState extends State<_FloatingBarItem> {
               side: _focused ? focusRingSide(colorScheme) : BorderSide.none,
             ),
           ),
-          child: widget.labelOverflows
+          child: widget.showLabels && widget.labelOverflows
               ? Tooltip(message: widget.destination.label, child: content)
               : content,
         ),
