@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lextari/core/router/app_routes.dart';
 import 'package:lextari/ui/ui.dart';
 import 'package:lextari/widgets/lextari_logo.dart';
+import 'package:lextari/widgets/logo_watermark.dart';
 
 /// Per-screen extensions keep build() readable without
 /// global namespace pollution.
@@ -78,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen> {
       backgroundColor: AppColors.lightGreenBg,
       body: Stack(
         children: [
-          BotanicalBackground(),
+          BotanicalBackground(child: LogoWatermark()),
           SafeArea(child: _SplashContent()),
         ],
       ),

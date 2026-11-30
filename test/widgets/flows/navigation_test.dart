@@ -7,6 +7,8 @@ import 'package:lextari/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:lextari/features/splash/presentation/splash_screen.dart';
 import 'package:lextari/ui/ui.dart';
 
+import '../../helpers/test_asset_bundle.dart';
+
 /// Creates a test-only GoRouter that uses [AuthGuard] without
 /// touching LextariAuth — safe for tests where Supabase isn't initialized.
 GoRouter createTestRouter({required Stream<bool> authStream}) {
@@ -44,8 +46,11 @@ Widget buildTestApp({bool isAuthenticated = false}) {
     authStream: Stream.value(isAuthenticated),
   );
 
-  return PrismApp.router(
-    routerConfig: router,
+  return DefaultAssetBundle(
+    bundle: TestAssetBundle(),
+    child: PrismApp.router(
+      routerConfig: router,
+    ),
   );
 }
 

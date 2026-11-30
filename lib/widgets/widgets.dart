@@ -11,6 +11,7 @@ export 'health_gauge.dart';
 export 'input.dart';
 export 'last_update_time_text.dart';
 export 'lextari_logo.dart';
+export 'logo_watermark.dart';
 export 'notifications/app_dialog.dart';
 export 'notifications/lextari_notification_overlay.dart';
 export 'notifications/lextari_toast.dart';
