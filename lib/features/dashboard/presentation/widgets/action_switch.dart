@@ -52,7 +52,7 @@ class ActionSwitch extends StatelessWidget {
               amount,
             )!;
             final border = Color.lerp(
-              scheme.outlineVariant.withValues(alpha: AppOpacity.strong),
+              AppColors.slate.withValues(alpha: AppOpacity.strong),
               scheme.primary,
               amount,
             )!;

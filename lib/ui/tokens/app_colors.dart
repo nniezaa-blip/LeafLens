@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:lextari/ui/tokens/app_tokens.dart';
 
 /// The Botanical Glass palette.
 ///
@@ -64,4 +65,15 @@ class AppColors {
   static const Color surface = paper;
   static const Color text = ink;
   static const Color muted = slate;
+  static const Color pageBackgroundLight = greyLighter;
+  static const Color pageBackgroundDark = blackHighest;
+
+  static Color watermarkTint(Brightness brightness) {
+    return brightness == Brightness.dark ? greyLighter : primary;
+  }
+
+  static Color cardTint(Brightness brightness) {
+    final color = brightness == Brightness.dark ? moss : lime;
+    return color.withValues(alpha: AppOpacity.cardFill);
+  }
 }

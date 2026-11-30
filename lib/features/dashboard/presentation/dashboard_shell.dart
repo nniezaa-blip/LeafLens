@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:lextari/ui/ui.dart';
+import 'package:lextari/widgets/logo_watermark.dart';
 
 class DashboardShell extends StatefulWidget {
   const DashboardShell({required this.navigationShell, super.key});
@@ -67,7 +68,7 @@ class _DashboardShellState extends State<DashboardShell>
     return Stack(
       fit: StackFit.expand,
       children: [
-        const BotanicalBackground(),
+        const BotanicalBackground(child: LogoWatermark()),
         BottomInsetScope(
           inset: bottomInset,
           child: RepaintBoundary(

@@ -9,6 +9,7 @@ import 'package:lextari/features/onboarding/presentation/widgets/device_type_ste
 import 'package:lextari/features/onboarding/presentation/widgets/onboarding_step_indicator.dart';
 import 'package:lextari/features/onboarding/providers/onboarding_providers.dart';
 import 'package:lextari/ui/ui.dart';
+import 'package:lextari/widgets/logo_watermark.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -88,97 +89,103 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.s24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: AppCard(
+      body: Stack(
+        children: [
+          const Positioned.fill(child: LogoWatermark()),
+          SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(AppSpacing.s24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const _OnboardingHeader(),
-                    const SizedBox(height: AppSpacing.s20),
-                    OnboardingStepIndicator(
-                      currentStep: _step,
-                      labels: const ['Device type', 'Details'],
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: AppCard(
+                    padding: const EdgeInsets.all(AppSpacing.s24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const _OnboardingHeader(),
+                        const SizedBox(height: AppSpacing.s20),
+                        OnboardingStepIndicator(
+                          currentStep: _step,
+                          labels: const ['Device type', 'Details'],
+                        ),
+                        const SizedBox(height: AppSpacing.s20),
+                        SizedBox(
+                          height: AppSizes.onboardingPageHeight,
+                          child: PageView(
+                            controller: _pageController,
+                            physics: const NeverScrollableScrollPhysics(),
+                            onPageChanged: (index) =>
+                                setState(() => _step = index),
+                            children: [
+                              SingleChildScrollView(
+                                padding: EdgeInsets.zero,
+                                child: DeviceTypeStep(
+                                  selected: _deviceType,
+                                  onSelected: (type) =>
+                                      setState(() => _deviceType = type),
+                                ),
+                              ),
+                              SingleChildScrollView(
+                                padding: EdgeInsets.zero,
+                                child: DeviceDetailsStep(
+                                  formKey: _formKey,
+                                  nameController: _deviceNameController,
+                                  deviceIdController: _deviceIdController,
+                                  enabled: !_isSubmitting,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.s24),
+                        if (_step == 0)
+                          AppButton(
+                            label: 'Continue',
+                            expand: true,
+                            height: AppSizes.onboardingButtonHeight,
+                            onPressed: _isSubmitting ? null : _continue,
+                          )
+                        else
+                          Row(
+                            children: [
+                              Expanded(
+                                child: AppButton(
+                                  label: 'Back',
+                                  variant: AppButtonVariant.outline,
+                                  expand: true,
+                                  height: AppSizes.onboardingButtonHeight,
+                                  onPressed: _isSubmitting ? null : _back,
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.s8),
+                              Expanded(
+                                flex: 2,
+                                child: AppButton(
+                                  label: _isSubmitting
+                                      ? 'Connecting...'
+                                      : 'Connect device',
+                                  expand: true,
+                                  height: AppSizes.onboardingButtonHeight,
+                                  loading: _isSubmitting,
+                                  onPressed: _isSubmitting ? null : _submit,
+                                ),
+                              ),
+                            ],
+                          ),
+                        const SizedBox(height: AppSpacing.s4),
+                        TextButton(
+                          onPressed: _isSubmitting ? null : _skip,
+                          child: const Text('Skip for now'),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.s20),
-                    SizedBox(
-                      height: AppSizes.onboardingPageHeight,
-                      child: PageView(
-                        controller: _pageController,
-                        physics: const NeverScrollableScrollPhysics(),
-                        onPageChanged: (index) => setState(() => _step = index),
-                        children: [
-                          SingleChildScrollView(
-                            padding: EdgeInsets.zero,
-                            child: DeviceTypeStep(
-                              selected: _deviceType,
-                              onSelected: (type) =>
-                                  setState(() => _deviceType = type),
-                            ),
-                          ),
-                          SingleChildScrollView(
-                            padding: EdgeInsets.zero,
-                            child: DeviceDetailsStep(
-                              formKey: _formKey,
-                              nameController: _deviceNameController,
-                              deviceIdController: _deviceIdController,
-                              enabled: !_isSubmitting,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.s24),
-                    if (_step == 0)
-                      AppButton(
-                        label: 'Continue',
-                        expand: true,
-                        height: AppSizes.onboardingButtonHeight,
-                        onPressed: _isSubmitting ? null : _continue,
-                      )
-                    else
-                      Row(
-                        children: [
-                          Expanded(
-                            child: AppButton(
-                              label: 'Back',
-                              variant: AppButtonVariant.outline,
-                              expand: true,
-                              height: AppSizes.onboardingButtonHeight,
-                              onPressed: _isSubmitting ? null : _back,
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.s8),
-                          Expanded(
-                            flex: 2,
-                            child: AppButton(
-                              label: _isSubmitting
-                                  ? 'Connecting...'
-                                  : 'Connect device',
-                              expand: true,
-                              height: AppSizes.onboardingButtonHeight,
-                              loading: _isSubmitting,
-                              onPressed: _isSubmitting ? null : _submit,
-                            ),
-                          ),
-                        ],
-                      ),
-                    const SizedBox(height: AppSpacing.s4),
-                    TextButton(
-                      onPressed: _isSubmitting ? null : _skip,
-                      child: const Text('Skip for now'),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

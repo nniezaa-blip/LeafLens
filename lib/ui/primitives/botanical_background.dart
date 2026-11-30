@@ -20,6 +20,9 @@ class BotanicalBackground extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final dark = scheme.brightness == Brightness.dark;
+    final background = dark
+        ? AppColors.pageBackgroundDark
+        : AppColors.pageBackgroundLight;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -28,25 +31,27 @@ class BotanicalBackground extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: dark
-                  ? [
-                      AppColors.black,
-                      Color.alphaBlend(
-                        scheme.primary.withValues(
-                          alpha: AppBotanical.washAlphaDark,
-                        ),
-                        AppColors.black,
-                      ),
-                    ]
-                  : [
-                      AppColors.cream,
-                      Color.alphaBlend(
-                        scheme.primary.withValues(
-                          alpha: AppBotanical.washAlpha,
-                        ),
-                        AppColors.cream,
-                      ),
-                    ],
+              colors: [
+                background,
+                Color.alphaBlend(
+                  scheme.primary.withValues(
+                    alpha: dark
+                        ? AppBotanical.washAlphaDark
+                        : AppBotanical.washAlpha,
+                  ),
+                  background,
+                ),
+              ],
+            ),
+          ),
+        ),
+        Center(
+          child: _BotanicalGlow(
+            size: AppBotanical.centerGlowSize,
+            color: scheme.onSurfaceVariant.withValues(
+              alpha: dark
+                  ? AppBotanical.centerGlowAlphaDark
+                  : AppBotanical.centerGlowAlpha,
             ),
           ),
         ),

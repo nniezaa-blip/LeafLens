@@ -71,6 +71,7 @@ class _TrendChartCardState extends ConsumerState<TrendChartCard> {
     );
     return FrostedCard(
       padding: const EdgeInsets.fromLTRB(18, 18, 12, 14),
+      tint: AppColors.cardTint(context.colorScheme.brightness),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

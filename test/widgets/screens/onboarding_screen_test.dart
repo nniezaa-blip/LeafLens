@@ -3,9 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lextari/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:lextari/ui/ui.dart';
 
+import '../../helpers/test_asset_bundle.dart';
+
 void main() {
   Widget buildTestApp() {
-    return const ProviderScope(child: PrismApp(home: OnboardingScreen()));
+    return ProviderScope(
+      child: DefaultAssetBundle(
+        bundle: TestAssetBundle(),
+        child: const PrismApp(home: OnboardingScreen()),
+      ),
+    );
   }
 
   group('OnboardingScreen', () {

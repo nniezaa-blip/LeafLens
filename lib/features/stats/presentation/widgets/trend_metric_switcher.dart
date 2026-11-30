@@ -5,7 +5,7 @@ import 'package:lextari/widgets/frosted_card.dart';
 /// Pill-shaped segmented control for choosing the active [TrendMetric].
 ///
 /// The selected segment is filled with a solid vibrant green pill and bold
-/// text, while inactive segments render as plain text on the frosted track.
+/// text, while inactive segments render as plain text on the tinted track.
 class TrendMetricSwitcher extends StatelessWidget {
   /// Creates a [TrendMetricSwitcher].
   const TrendMetricSwitcher({
@@ -25,7 +25,6 @@ class TrendMetricSwitcher extends StatelessWidget {
     return FrostedCard(
       padding: const EdgeInsets.all(AppSpacing.s4),
       borderRadius: AppRadii.pill,
-      blur: 10,
       child: Row(
         children: [
           for (final metric in TrendMetric.values)

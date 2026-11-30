@@ -1,6 +1,6 @@
 import 'package:lextari/ui/ui.dart';
 
-/// Translucent, frosted-glass surface used for cards and panels.
+/// Translucent surface used for cards and panels.
 ///
 /// Kept as the feature-facing name for [GlassCard] so charts and existing
 /// callers share the same Botanical Glass treatment as the dashboard.
@@ -11,7 +11,6 @@ class FrostedCard extends StatelessWidget {
     super.key,
     this.padding = const EdgeInsets.all(AppSpacing.s18),
     this.borderRadius = AppRadii.md,
-    this.blur = 14,
     this.tint,
   });
 
@@ -24,9 +23,6 @@ class FrostedCard extends StatelessWidget {
   /// Corner radius of the card.
   final double borderRadius;
 
-  /// Blur strength applied to the backdrop behind the card.
-  final double blur;
-
   /// Optional colour overlay replacing the default translucent fill.
   final Color? tint;
 
@@ -35,7 +31,6 @@ class FrostedCard extends StatelessWidget {
     return GlassCard(
       padding: padding,
       borderRadius: borderRadius,
-      blur: blur,
       tint: tint,
       child: child,
     );
