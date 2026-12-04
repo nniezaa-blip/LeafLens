@@ -15,6 +15,7 @@ class AppColors {
   static const Color lime = Color(0xFFC7F0A3);
   static const Color cream = Color(0xFFF7F2E7);
   static const Color paper = Color(0xFFFFFDF7);
+  static const Color olive = Color(0xFF678A50);
   static const Color mist = Color(0xFFE6F0E7);
   static const Color ink = Color(0xFF12241C);
   static const Color slate = Color(0xFF52665B);
@@ -54,6 +55,8 @@ class AppColors {
   static const Color darkGrey = Color(0xFF3C5246);
   static const Color mediumGrey = Color(0xFF6C7F73);
   static const Color greyLighter = Color(0xFFDCE6DC);
+  static const Color watermarkGrey = Color(0xFFA8A8A8);
+  static const Color cardFillLight = Color(0xFFF0F6E8);
   static const Color cardBackground = Color(0xFFFDFBF4);
   static const Color navBarBackground = Color(0xFFFCFAF2);
   static const Color switchBackground = Color(0xFFE8EFE4);
@@ -61,20 +64,22 @@ class AppColors {
   static const Color gaugeGreen = success;
   static const Color gaugeOrange = warning;
   static const Color primary = moss;
-  static const Color background = cream;
+  static const Color background = olive;
   static const Color surface = paper;
   static const Color text = ink;
   static const Color muted = slate;
-  static const Color pageBackgroundLight = greyLighter;
+  static const Color pageBackgroundLight = olive;
   static const Color pageBackgroundDark = blackHighest;
 
   static Color watermarkTint(Brightness brightness) {
-    return brightness == Brightness.dark ? greyLighter : primary;
+    return brightness == Brightness.dark ? greyLighter : watermarkGrey;
   }
 
   static Color cardTint(Brightness brightness) {
-    final color = brightness == Brightness.dark ? moss : lime;
-    return color.withValues(alpha: AppOpacity.cardFill);
+    if (brightness == Brightness.dark) {
+      return moss.withValues(alpha: AppOpacity.cardFill);
+    }
+    return cardFillLight.withValues(alpha: AppOpacity.cardFillLight);
   }
 
   /// The colour a botanical card reads as once its shadow and the page sit
@@ -82,6 +87,6 @@ class AppColors {
   static Color cardSurface(Brightness brightness) {
     return brightness == Brightness.dark
         ? const Color(0xFF273E34)
-        : const Color(0xFFB9CDAF);
+        : Color.alphaBlend(cardTint(brightness), pageBackgroundLight);
   }
 }

@@ -49,8 +49,14 @@ class GlassCard extends StatelessWidget {
     final content = Padding(padding: padding, child: child);
     final fill = tint ?? _fillOf(scheme, dark: dark);
     final tinted = tint != null;
-    final topAlpha = tinted ? fill.a : (fill.a + 0.08).clamp(0.0, 1.0);
-    final bottomAlpha = tinted ? fill.a : (fill.a - 0.10).clamp(0.0, 1.0);
+    final topBoost = tinted
+        ? (dark ? 0.0 : AppOpacity.cardGradientLight)
+        : 0.08;
+    final bottomDrop = tinted
+        ? (dark ? 0.0 : AppOpacity.cardGradientLight)
+        : 0.10;
+    final topAlpha = (fill.a + topBoost).clamp(0.0, 1.0);
+    final bottomAlpha = (fill.a - bottomDrop).clamp(0.0, 1.0);
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
