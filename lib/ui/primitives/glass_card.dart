@@ -51,16 +51,19 @@ class GlassCard extends StatelessWidget {
     final tinted = tint != null;
     final topAlpha = tinted ? fill.a : (fill.a + 0.08).clamp(0.0, 1.0);
     final bottomAlpha = tinted ? fill.a : (fill.a - 0.10).clamp(0.0, 1.0);
+    final surfaceGradient = dark
+        ? LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              fill.withValues(alpha: topAlpha),
+              fill.withValues(alpha: bottomAlpha),
+            ],
+          )
+        : LinearGradient(colors: [fill, fill]);
     final surface = DecoratedBox(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            fill.withValues(alpha: topAlpha),
-            fill.withValues(alpha: bottomAlpha),
-          ],
-        ),
+        gradient: surfaceGradient,
         borderRadius: radius,
         border: Border.all(color: _borderOf(scheme, dark: dark)),
       ),
@@ -80,14 +83,23 @@ class GlassCard extends StatelessWidget {
       label: semanticLabel,
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.white.withValues(alpha: AppOpacity.whisper),
-              AppColors.transparent,
-            ],
-          ),
+          gradient: dark
+              ? LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    AppColors.white.withValues(alpha: AppOpacity.whisper),
+                    AppColors.transparent,
+                  ],
+                )
+              : RadialGradient(
+                  center: Alignment.topLeft,
+                  radius: 0.9,
+                  colors: [
+                    AppColors.cardEdgeLight,
+                    AppColors.cardEdgeLight.withValues(alpha: 0),
+                  ],
+                ),
           borderRadius: radius,
           boxShadow:
               shadows ?? (dark ? AppShadows.cardDark : AppShadows.cardLight),
@@ -100,7 +112,7 @@ class GlassCard extends StatelessWidget {
   static Color _fillOf(ColorScheme scheme, {required bool dark}) {
     return dark
         ? scheme.surfaceContainer.withValues(alpha: AppOpacity.glassDark)
-        : AppColors.paper.withValues(alpha: AppOpacity.glass);
+        : AppColors.cardLight.withValues(alpha: AppOpacity.cardFillLight);
   }
 
   static Color _borderOf(ColorScheme scheme, {required bool dark}) {
