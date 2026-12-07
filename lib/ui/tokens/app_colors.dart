@@ -65,20 +65,24 @@ class AppColors {
   static const Color surface = paper;
   static const Color text = ink;
   static const Color muted = slate;
-  static const Color pageBackgroundLight = greyLighter;
+  static const Color pageBackgroundLight = Color(0xFFA9C79D);
   static const Color pageBackgroundDark = blackHighest;
+  static const Color cardLight = Color(0xFFFFFFFF);
+  static const Color cardEdgeLight = Color(0xFF889184);
 
   static Color watermarkTint(Brightness brightness) {
     return brightness == Brightness.dark ? greyLighter : primary;
   }
 
   static Color cardTint(Brightness brightness) {
-    final color = brightness == Brightness.dark ? moss : lime;
-    return color.withValues(alpha: AppOpacity.cardFill);
+    if (brightness == Brightness.light) {
+      return cardLight.withValues(alpha: AppOpacity.cardFillLight);
+    }
+    return moss.withValues(alpha: AppOpacity.cardFill);
   }
 
   /// The colour a botanical card reads as once its shadow and the page sit
-  /// behind the translucent [cardTint].
+  /// behind [cardTint].
   static Color cardSurface(Brightness brightness) {
     return brightness == Brightness.dark
         ? const Color(0xFF273E34)
