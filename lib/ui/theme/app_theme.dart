@@ -50,7 +50,7 @@ class AppTheme {
       colorScheme: scheme,
       fontFamily: 'Lexend',
       scaffoldBackgroundColor: brightness == Brightness.light
-          ? AppColors.cream
+          ? AppColors.pageBackgroundLight
           : AppColors.black,
     );
   }
