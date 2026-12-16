@@ -70,6 +70,8 @@ class AppColors {
   static const Color muted = slate;
   static const Color pageBackgroundLight = olive;
   static const Color pageBackgroundDark = blackHighest;
+  static const Color cardLight = Color(0xFFFFFFFF);
+  static const Color cardEdgeLight = Color(0xFF889184);
 
   static Color watermarkTint(Brightness brightness) {
     return brightness == Brightness.dark ? greyLighter : watermarkGrey;
@@ -83,7 +85,7 @@ class AppColors {
   }
 
   /// The colour a botanical card reads as once its shadow and the page sit
-  /// behind the translucent [cardTint].
+  /// behind [cardTint].
   static Color cardSurface(Brightness brightness) {
     return brightness == Brightness.dark
         ? const Color(0xFF273E34)

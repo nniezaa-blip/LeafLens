@@ -98,8 +98,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 padding: const EdgeInsets.all(AppSpacing.s24),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 520),
-                  child: AppCard(
+                  child: GlassCard(
                     padding: const EdgeInsets.all(AppSpacing.s24),
+                    borderRadius: AppCorner.lg,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
