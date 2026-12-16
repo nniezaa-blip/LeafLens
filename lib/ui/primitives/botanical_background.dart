@@ -7,7 +7,7 @@ import 'package:prism_ui/prism_ui.dart';
 
 /// The soft botanical page background used by the app shell.
 ///
-/// A cream or black wash sits under three blurred glows. The glows are
+/// An olive or black wash sits under three blurred glows. The glows are
 /// decorative, so they never receive pointer events.
 class BotanicalBackground extends StatelessWidget {
   /// Creates a [BotanicalBackground].

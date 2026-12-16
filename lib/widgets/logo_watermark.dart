@@ -10,12 +10,11 @@ class LogoWatermark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = context.colorScheme.brightness;
-    final tint = AppColors.watermarkTint(brightness).withValues(
-      alpha: brightness == Brightness.dark
-          ? AppOpacity.whisper
-          : AppOpacity.watermark,
-    );
+    final dark = context.colorScheme.brightness == Brightness.dark;
+    final tint = AppColors.watermarkTint(context.colorScheme.brightness)
+        .withValues(
+          alpha: dark ? AppOpacity.whisper : AppOpacity.watermarkLight,
+        );
     return ExcludeSemantics(
       child: IgnorePointer(
         child: Center(

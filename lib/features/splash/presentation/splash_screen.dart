@@ -76,7 +76,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return const PrismScaffold(
       bar: EmptyBar(),
-      backgroundColor: AppColors.lightGreenBg,
+      backgroundColor: AppColors.pageBackgroundLight,
       body: Stack(
         children: [
           BotanicalBackground(child: LogoWatermark()),
