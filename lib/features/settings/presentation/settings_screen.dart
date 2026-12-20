@@ -221,7 +221,7 @@ class _SectionLabel extends StatelessWidget {
         child: Text(
           text,
           style: AppTypography.labelMedium.copyWith(
-            color: context.colorScheme.onSurfaceVariant,
+            color: context.colorScheme.onSurface,
           ),
         ),
       ),

@@ -53,7 +53,10 @@ class EnvironmentCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.s10),
+
+
+          const SizedBox(height: AppSpacing.s14),
+
           for (var index = 0; index < _sensors.length; index++) ...[
             if (index > 0) const _RowDivider(),
             _EnvironmentRow(
@@ -96,7 +99,7 @@ class _EnvironmentRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.s4,
-          vertical: AppSpacing.s14,
+          vertical: AppSpacing.s18,
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,9 +155,9 @@ class _EnvironmentRow extends StatelessWidget {
   }
 
   String _thresholdOf(SensorKey key) => switch (key) {
-    SensorKey.temperature => 'Target 15–30 °C',
-    SensorKey.humidity => 'Target 40–70 %',
-    SensorKey.soilMoisture => 'Target 35–80 %',
+    SensorKey.temperature => 'Target 20–30 °C',
+    SensorKey.humidity => 'Target 60–70 %',
+    SensorKey.soilMoisture => 'Target 30–60 %',
     SensorKey.waterLevel => 'Recorded',
   };
 
@@ -255,7 +258,7 @@ class _EnvironmentStatus extends StatelessWidget {
     if (value < 10 || value > 35) {
       return (label: 'Out of range', tone: DashboardChipTone.danger);
     }
-    if (value < 15) return (label: 'Cool', tone: DashboardChipTone.warn);
+    if (value < 20) return (label: 'Cool', tone: DashboardChipTone.warn);
     if (value > 30) return (label: 'Warm', tone: DashboardChipTone.warn);
     return (label: 'Optimal', tone: DashboardChipTone.ok);
   }
@@ -264,15 +267,15 @@ class _EnvironmentStatus extends StatelessWidget {
     if (value < 30 || value > 80) {
       return (label: 'Out of range', tone: DashboardChipTone.danger);
     }
-    if (value < 40) return (label: 'Low', tone: DashboardChipTone.warn);
+    if (value < 60) return (label: 'Low', tone: DashboardChipTone.warn);
     if (value > 70) return (label: 'High', tone: DashboardChipTone.warn);
     return (label: 'Optimal', tone: DashboardChipTone.ok);
   }
 
   ({String label, DashboardChipTone tone}) _soilStatus(double value) {
     if (value < 20) return (label: 'Dry', tone: DashboardChipTone.danger);
-    if (value < 35) return (label: 'Low', tone: DashboardChipTone.warn);
-    if (value > 80) return (label: 'Wet', tone: DashboardChipTone.warn);
+    if (value < 30) return (label: 'Low', tone: DashboardChipTone.warn);
+    if (value > 60) return (label: 'Wet', tone: DashboardChipTone.warn);
     return (label: 'Optimal', tone: DashboardChipTone.ok);
   }
 }
@@ -317,9 +320,7 @@ class _RowDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: AppSizes.line,
-      color: context.colorScheme.outlineVariant.withValues(
-        alpha: AppOpacity.soft,
-      ),
+      color: context.colorScheme.outline,
     );
   }
 }

@@ -49,6 +49,7 @@ class GlassCard extends StatelessWidget {
     final content = Padding(padding: padding, child: child);
     final fill = tint ?? _fillOf(scheme, dark: dark);
     final tinted = tint != null;
+<<<<<<< HEAD
     final topBoost = tinted
         ? (dark ? 0.0 : AppOpacity.cardGradientLight)
         : 0.08;
@@ -57,6 +58,10 @@ class GlassCard extends StatelessWidget {
         : 0.10;
     final topAlpha = (fill.a + topBoost).clamp(0.0, 1.0);
     final bottomAlpha = (fill.a - bottomDrop).clamp(0.0, 1.0);
+=======
+    final topAlpha = tinted ? fill.a : (fill.a + 0.08).clamp(0.0, 1.0);
+    final bottomAlpha = tinted ? fill.a : (fill.a - 0.10).clamp(0.0, 1.0);
+>>>>>>> 3580c9d (UI)
     final surfaceGradient = dark
         ? LinearGradient(
             begin: Alignment.topLeft,
@@ -110,7 +115,32 @@ class GlassCard extends StatelessWidget {
           boxShadow:
               shadows ?? (dark ? AppShadows.cardDark : AppShadows.cardLight),
         ),
-        child: glass,
+        child: Stack(
+          children: [
+            glass,
+            if (!dark)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: radius,
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        stops: const [0.0, 0.35, 0.55, 1.0],
+                        colors: [
+                          AppColors.white.withValues(alpha: 0.45),
+                          AppColors.white.withValues(alpha: 0.12),
+                          AppColors.transparent,
+                          AppColors.white.withValues(alpha: 0.06),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -46,7 +46,7 @@ class HealthScoreCard extends StatelessWidget {
   final VoidCallback? onAction;
 
   /// The gauge takes this share of the card's inner width.
-  static const double _gaugeWidthShare = 0.32;
+  static const double _gaugeWidthShare = 0.36;
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +67,7 @@ class HealthScoreCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.s14),
+          const SizedBox(height: AppSpacing.s18),
           LayoutBuilder(
             builder: (context, constraints) {
               final gaugeSize = math.min(
@@ -81,7 +81,7 @@ class HealthScoreCard extends StatelessWidget {
                     color: !hasData ? scheme.onSurfaceVariant : gaugeColor,
                     size: gaugeSize,
                   ),
-                  const SizedBox(width: AppSpacing.s16),
+                  const SizedBox(width: AppSpacing.s20),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
