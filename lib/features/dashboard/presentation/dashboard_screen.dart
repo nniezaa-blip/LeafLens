@@ -14,7 +14,6 @@ import 'package:lextari/features/dashboard/presentation/widgets/care_controls_ca
 import 'package:lextari/features/dashboard/presentation/widgets/dashboard_skeleton.dart';
 import 'package:lextari/features/dashboard/presentation/widgets/environment_card.dart';
 import 'package:lextari/features/dashboard/presentation/widgets/health_score_card.dart';
-import 'package:lextari/features/dashboard/presentation/widgets/water_system_card.dart';
 import 'package:lextari/features/dashboard/providers/dashboard_providers.dart';
 import 'package:lextari/features/dashboard/providers/device_providers.dart';
 import 'package:lextari/features/stats/presentation/trend_metric.dart';
@@ -137,8 +136,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     final dashboard = ref.watch(dashboardViewModelProvider);
     final telemetry = dashboard.telemetry;
     final health = dashboard.healthScore;
-    final waterLevel =
-        dashboard.waterLevelPercent ?? telemetry[SensorKey.waterLevel]?.value;
     final hasDevice = ref.watch(hasLinkedDeviceProvider);
 
     return Scaffold(
@@ -175,7 +172,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       dashboard,
                       telemetry,
                       health,
-                      waterLevel,
                     ),
             );
           },
@@ -236,7 +232,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     DashboardViewState dashboard,
     Map<SensorKey, SensorReading> telemetry,
     HealthScoreResult? health,
-    double? waterLevel,
   ) {
     return CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -275,20 +270,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 EnvironmentCard(
                   telemetry: telemetry,
                   onOpenTrend: _openTrend,
-                ),
-                const SizedBox(height: AppSpacing.s16),
-                WaterSystemCard(
-                  reading:
-                      telemetry[SensorKey.waterLevel] ??
-                      (waterLevel == null
-                          ? null
-                          : SensorReading(
-                              value: waterLevel,
-                              recordedAt: DateTime.now(),
-                              unit: SensorKey.waterLevel.unit,
-                            )),
-                  refillActive: dashboard.refillActive,
-                  safetyLockout: dashboard.safetyLockout,
                 ),
               ],
             ),

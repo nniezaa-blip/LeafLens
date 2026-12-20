@@ -125,13 +125,12 @@ void main() {
       );
     });
 
-    testWidgets('renders all four sensor tiles', (tester) async {
+    testWidgets('renders all three environment rows', (tester) async {
       await tester.pumpWidget(buildTestApp());
 
       expect(find.text('Temperature'), findsOneWidget);
       expect(find.text('Humidity'), findsOneWidget);
       expect(find.text('Soil Moisture'), findsOneWidget);
-      expect(find.text('Water Level'), findsOneWidget);
     });
 
     testWidgets('renders sensor values with units', (tester) async {
@@ -140,7 +139,6 @@ void main() {
       expect(find.text('26 °C'), findsOneWidget);
       expect(find.text('64 %'), findsOneWidget);
       expect(find.text('90 %'), findsOneWidget);
-      expect(find.text('45%'), findsOneWidget);
     });
 
     testWidgets('renders health score card', (tester) async {
@@ -210,13 +208,12 @@ void main() {
       expect(widget.value, isTrue);
     });
 
-    testWidgets('all sensor tiles exist', (tester) async {
+    testWidgets('all environment rows exist', (tester) async {
       await tester.pumpWidget(buildTestApp());
 
       expect(find.text('Temperature'), findsOneWidget);
       expect(find.text('Humidity'), findsOneWidget);
       expect(find.text('Soil Moisture'), findsOneWidget);
-      expect(find.text('Water Level'), findsOneWidget);
     });
 
     testWidgets('shows each environment reading with its own status', (
