@@ -61,7 +61,7 @@ class PreviewDashboardViewModel extends DashboardViewModel {
       },
       healthScore: HealthScoreResult(
         score: 86,
-        status: HealthStatus.optimal,
+        status: HealthStatus.excellent,
         componentScores: const {},
         computedAt: now,
       ),

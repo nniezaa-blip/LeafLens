@@ -17,7 +17,7 @@ String healthNarrative({
   final soil = telemetry[SensorKey.soilMoisture];
   final water = telemetry[SensorKey.waterLevel];
 
-  if (soil != null && soil.value < 20) {
+  if (soil != null && soil.value < 30) {
     return 'Soil is dry. Water the plant.';
   }
   if (soil != null && soil.value > 80) {
@@ -31,12 +31,12 @@ String healthNarrative({
   }
 
   return switch (status) {
-    HealthStatus.optimal => 'Conditions are stable. Keep the current schedule.',
+    HealthStatus.excellent =>
+      'Conditions are ideal. Keep the current schedule.',
+    HealthStatus.good => 'Conditions are good. Minor adjustments may help.',
     HealthStatus.moderate =>
-      'Conditions are mostly stable. Watch the soil moisture.',
-    HealthStatus.caution =>
-      'The plant needs attention. Check soil and water.',
-    HealthStatus.danger =>
+      'The plant needs attention. Check soil and humidity.',
+    HealthStatus.poor =>
       'The plant is stressed. Adjust watering and check the sensors.',
     HealthStatus.critical =>
       'Immediate action needed. Check the tank and soil sensor.',

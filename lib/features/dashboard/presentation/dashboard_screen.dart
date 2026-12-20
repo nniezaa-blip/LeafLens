@@ -282,9 +282,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   Color _healthColor(HealthStatus? status) {
     if (status == null) return context.colorScheme.onSurfaceVariant;
     return switch (status) {
-      HealthStatus.optimal || HealthStatus.moderate => AppColors.success,
-      HealthStatus.caution => AppColors.warning,
-      HealthStatus.danger || HealthStatus.critical => AppColors.danger,
+      HealthStatus.excellent || HealthStatus.good => AppColors.success,
+      HealthStatus.moderate => AppColors.warning,
+      HealthStatus.poor || HealthStatus.critical => AppColors.danger,
     };
   }
 }

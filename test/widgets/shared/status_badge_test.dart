@@ -10,12 +10,12 @@ void main() {
         const PrismApp(
           home: PrismScaffold(
             bar: EmptyBar(),
-            body: StatusBadge(status: HealthStatus.optimal),
+            body: StatusBadge(status: HealthStatus.excellent),
           ),
         ),
       );
 
-      expect(find.text('Optimal'), findsOneWidget);
+      expect(find.text('Excellent'), findsOneWidget);
       expect(
         find.byWidgetPredicate(
           (w) => w is GlyphIcon && w.glyph == AppGlyphs.info,
@@ -29,6 +29,19 @@ void main() {
         const PrismApp(
           home: PrismScaffold(
             bar: EmptyBar(),
+            body: StatusBadge(status: HealthStatus.good),
+          ),
+        ),
+      );
+
+      expect(find.text('Good'), findsOneWidget);
+    });
+
+    testWidgets('renders Caution label', (tester) async {
+      await tester.pumpWidget(
+        const PrismApp(
+          home: PrismScaffold(
+            bar: EmptyBar(),
             body: StatusBadge(status: HealthStatus.moderate),
           ),
         ),
@@ -37,30 +50,17 @@ void main() {
       expect(find.text('Moderate'), findsOneWidget);
     });
 
-    testWidgets('renders Caution label', (tester) async {
-      await tester.pumpWidget(
-        const PrismApp(
-          home: PrismScaffold(
-            bar: EmptyBar(),
-            body: StatusBadge(status: HealthStatus.caution),
-          ),
-        ),
-      );
-
-      expect(find.text('Caution'), findsOneWidget);
-    });
-
     testWidgets('renders Danger label', (tester) async {
       await tester.pumpWidget(
         const PrismApp(
           home: PrismScaffold(
             bar: EmptyBar(),
-            body: StatusBadge(status: HealthStatus.danger),
+            body: StatusBadge(status: HealthStatus.poor),
           ),
         ),
       );
 
-      expect(find.text('Danger'), findsOneWidget);
+      expect(find.text('Poor'), findsOneWidget);
     });
 
     testWidgets('renders Critical label', (tester) async {

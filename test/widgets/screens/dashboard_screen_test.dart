@@ -61,7 +61,7 @@ void main() {
       },
       healthScore: HealthScoreResult(
         score: 62,
-        status: HealthStatus.caution,
+        status: HealthStatus.moderate,
         componentScores: const {},
         computedAt: now,
       ),

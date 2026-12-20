@@ -38,18 +38,18 @@ class StatusBadge extends StatelessWidget {
   }
 
   String get _label => switch (status) {
-    HealthStatus.optimal => 'Optimal',
+    HealthStatus.excellent => 'Excellent',
+    HealthStatus.good => 'Good',
     HealthStatus.moderate => 'Moderate',
-    HealthStatus.caution => 'Caution',
-    HealthStatus.danger => 'Danger',
+    HealthStatus.poor => 'Poor',
     HealthStatus.critical => 'Critical',
   };
 
   Color _color(BuildContext context) => switch (status) {
-    HealthStatus.optimal => const Color(0xFF4CAF50),
-    HealthStatus.moderate => const Color(0xFF8BC34A),
-    HealthStatus.caution => const Color(0xFFFFC107),
-    HealthStatus.danger => const Color(0xFFFF9800),
+    HealthStatus.excellent => const Color(0xFF4CAF50),
+    HealthStatus.good => const Color(0xFF8BC34A),
+    HealthStatus.moderate => const Color(0xFFFFC107),
+    HealthStatus.poor => const Color(0xFFFF9800),
     HealthStatus.critical => context.colorScheme.error,
   };
 }

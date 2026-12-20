@@ -45,14 +45,18 @@ class HealthGauge extends StatelessWidget {
             children: [
               Text(
                 '${result.score.round()}%',
-                style: DefaultTextStyle.of(context).style.copyWith(fontSize: 40, fontWeight: FontWeight.w600,
-                  
+                style: DefaultTextStyle.of(context).style.copyWith(
+                  fontSize: 40,
+                  fontWeight: FontWeight.w600,
+
                   color: color,
                 ),
               ),
               Text(
                 _label(result.status),
-                style: DefaultTextStyle.of(context).style.copyWith(fontSize: 14, fontWeight: FontWeight.w500,
+                style: DefaultTextStyle.of(context).style.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
                   color: color,
                 ),
               ),
@@ -64,19 +68,19 @@ class HealthGauge extends StatelessWidget {
   }
 
   String _label(HealthStatus status) => switch (status) {
-    HealthStatus.optimal => 'Optimal',
+    HealthStatus.excellent => 'Excellent',
+    HealthStatus.good => 'Good',
     HealthStatus.moderate => 'Moderate',
-    HealthStatus.caution => 'Caution',
-    HealthStatus.danger => 'Danger',
+    HealthStatus.poor => 'Poor',
     HealthStatus.critical => 'Critical',
   };
 
   Color _statusColor(BuildContext context, HealthStatus status) =>
       switch (status) {
-        HealthStatus.optimal => const Color(0xFF4CAF50),
-        HealthStatus.moderate => const Color(0xFF8BC34A),
-        HealthStatus.caution => const Color(0xFFFFC107),
-        HealthStatus.danger => const Color(0xFFFF9800),
+        HealthStatus.excellent => const Color(0xFF4CAF50),
+        HealthStatus.good => const Color(0xFF8BC34A),
+        HealthStatus.moderate => const Color(0xFFFFC107),
+        HealthStatus.poor => const Color(0xFFFF9800),
         HealthStatus.critical => context.colorScheme.error,
       };
 }

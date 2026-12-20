@@ -20,7 +20,7 @@ void main() {
       SensorKey.humidity: reading(SensorKey.humidity, 55),
     };
     expect(
-      healthNarrative(status: HealthStatus.danger, telemetry: telemetry),
+      healthNarrative(status: HealthStatus.poor, telemetry: telemetry),
       'Soil is dry. Water the plant.',
     );
   });
@@ -30,7 +30,7 @@ void main() {
       SensorKey.soilMoisture: reading(SensorKey.soilMoisture, 90),
     };
     expect(
-      healthNarrative(status: HealthStatus.caution, telemetry: telemetry),
+      healthNarrative(status: HealthStatus.moderate, telemetry: telemetry),
       'Soil is too wet. Pause watering.',
     );
   });
@@ -40,7 +40,7 @@ void main() {
       SensorKey.waterLevel: reading(SensorKey.waterLevel, 409),
     };
     expect(
-      healthNarrative(status: HealthStatus.caution, telemetry: telemetry),
+      healthNarrative(status: HealthStatus.moderate, telemetry: telemetry),
       'Water level is raw. Check the sensor calibration.',
     );
   });
@@ -52,8 +52,8 @@ void main() {
       SensorKey.humidity: reading(SensorKey.humidity, 58),
     };
     expect(
-      healthNarrative(status: HealthStatus.optimal, telemetry: telemetry),
-      'Conditions are stable. Keep the current schedule.',
+      healthNarrative(status: HealthStatus.excellent, telemetry: telemetry),
+      'Conditions are ideal. Keep the current schedule.',
     );
   });
 

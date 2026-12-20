@@ -19,12 +19,12 @@ void main() {
         PrismApp(
           home: PrismScaffold(
             bar: const EmptyBar(),
-            body: HealthGauge(result: result(85, HealthStatus.optimal)),
+            body: HealthGauge(result: result(92, HealthStatus.excellent)),
           ),
         ),
       );
 
-      expect(find.text('85%'), findsOneWidget);
+      expect(find.text('92%'), findsOneWidget);
     });
 
     testWidgets('renders status label for optimal', (tester) async {
@@ -32,12 +32,12 @@ void main() {
         PrismApp(
           home: PrismScaffold(
             bar: const EmptyBar(),
-            body: HealthGauge(result: result(85, HealthStatus.optimal)),
+            body: HealthGauge(result: result(92, HealthStatus.excellent)),
           ),
         ),
       );
 
-      expect(find.text('Optimal'), findsOneWidget);
+      expect(find.text('Excellent'), findsOneWidget);
     });
 
     testWidgets('renders status label for critical', (tester) async {
@@ -58,7 +58,7 @@ void main() {
         PrismApp(
           home: PrismScaffold(
             bar: const EmptyBar(),
-            body: HealthGauge(result: result(50, HealthStatus.caution)),
+            body: HealthGauge(result: result(55, HealthStatus.moderate)),
           ),
         ),
       );
@@ -70,11 +70,11 @@ void main() {
     testWidgets('renders all status labels without error', (tester) async {
       for (final status in HealthStatus.values) {
         final score = switch (status) {
-          HealthStatus.optimal => 90.0,
-          HealthStatus.moderate => 70.0,
-          HealthStatus.caution => 55.0,
-          HealthStatus.danger => 40.0,
-          HealthStatus.critical => 20.0,
+          HealthStatus.excellent => 92.0,
+          HealthStatus.good => 80.0,
+          HealthStatus.moderate => 60.0,
+          HealthStatus.poor => 35.0,
+          HealthStatus.critical => 15.0,
         };
 
         await tester.pumpWidget(
@@ -96,7 +96,7 @@ void main() {
           home: PrismScaffold(
             bar: const EmptyBar(),
             body: HealthGauge(
-              result: result(75, HealthStatus.moderate),
+              result: result(79, HealthStatus.good),
               size: 150,
             ),
           ),
