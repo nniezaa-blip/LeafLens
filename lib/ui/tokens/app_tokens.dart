@@ -153,16 +153,11 @@ class AppOpacity {
   static const double border = 0.15;
   static const double whisper = 0.08;
   static const double watermark = 0.12;
+  static const double watermarkLight = 0.22;
   static const double thumb = 0.2;
   static const double soft = 0.4;
   static const double cardFill = 0.3;
-<<<<<<< HEAD
-  static const double cardFillLight = 0.4;
-  static const double cardGradientLight = 0.06;
-  static const double watermarkLight = 0.25;
-=======
   static const double cardFillLight = 0.52;
->>>>>>> 3580c9d (UI)
   static const double muted = 0.5;
   static const double faded = 0.6;
   static const double strong = 0.7;
