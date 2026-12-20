@@ -53,7 +53,7 @@ class EnvironmentCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.s6),
+          const SizedBox(height: AppSpacing.s10),
           for (var index = 0; index < _sensors.length; index++) ...[
             if (index > 0) const _RowDivider(),
             _EnvironmentRow(
@@ -96,14 +96,18 @@ class _EnvironmentRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.s4,
-          vertical: AppSpacing.s10,
+          vertical: AppSpacing.s14,
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            GlyphIcon(
-              _iconOf(sensorKey),
-              size: AppSizes.iconLg,
-              color: scheme.primary,
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.s2),
+              child: GlyphIcon(
+                _iconOf(sensorKey),
+                size: AppSizes.iconXl,
+                color: scheme.primary,
+              ),
             ),
             const SizedBox(width: AppSpacing.s12),
             Expanded(
@@ -114,27 +118,45 @@ class _EnvironmentRow extends StatelessWidget {
                     _labelOf(sensorKey),
                     style: DashboardText.title(context),
                   ),
-                  const SizedBox(height: AppSpacing.s2),
+                  const SizedBox(height: AppSpacing.s4),
                   _EnvironmentStatus(
                     sensorKey: sensorKey,
                     reading: reading,
+                  ),
+                  const SizedBox(height: AppSpacing.s4),
+                  Text(
+                    _thresholdOf(sensorKey),
+                    style: DashboardText.label(context),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: AppSpacing.s12),
-            _ReadingValue(reading: reading),
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.s2),
+              child: _ReadingValue(reading: reading),
+            ),
             const SizedBox(width: AppSpacing.s6),
-            GlyphIcon(
-              AppGlyphs.chevronForward,
-              size: AppSizes.iconSm,
-              color: scheme.onSurfaceVariant,
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.s6),
+              child: GlyphIcon(
+                AppGlyphs.chevronForward,
+                size: AppSizes.iconSm,
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
       ),
     );
   }
+
+  String _thresholdOf(SensorKey key) => switch (key) {
+    SensorKey.temperature => 'Target 15–30 °C',
+    SensorKey.humidity => 'Target 40–70 %',
+    SensorKey.soilMoisture => 'Target 35–80 %',
+    SensorKey.waterLevel => 'Recorded',
+  };
 
   Glyph _iconOf(SensorKey key) => switch (key) {
     SensorKey.temperature => AppGlyphs.thermostat,

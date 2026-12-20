@@ -81,8 +81,6 @@ class AppSizes {
   static const double profileBadge = 48;
   static const double profileBadgeFont = 18;
   static const double profileRing = 2;
-  static const double tankWidth = 58;
-  static const double tankHeight = 96;
 
   static const double avatarLarge = 60;
   static const double badge = 38;
@@ -230,8 +228,6 @@ class AppSkeleton {
   static const double mediumLine = 150;
   static const double longLine = 180;
   static const double tileHeight = 84;
-  static const double tankWidth = 58;
-  static const double tankHeight = 96;
 
   static const double healthHeaderWidth = 110;
   static const double healthGauge = 108;
@@ -245,13 +241,6 @@ class AppSkeleton {
   static const double environmentSubHeight = 11;
   static const double environmentValueWidth = 64;
   static const double environmentValueHeight = 26;
-  static const double waterHeaderWidth = 120;
-  static const double waterLabelWidth = 90;
-  static const double waterLabelHeight = 13;
-  static const double waterFigureWidth = 70;
-  static const double waterFigureHeight = 26;
-  static const double waterCaptionWidth = 130;
-  static const double waterCaptionHeight = 12;
 }
 
 /// Botanical background glow values.

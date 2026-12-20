@@ -16,8 +16,6 @@ class DashboardSkeleton extends StatelessWidget {
         _ControlsSkeleton(),
         const SizedBox(height: AppSpacing.s16),
         _EnvironmentSkeleton(),
-        const SizedBox(height: AppSpacing.s16),
-        _WaterSkeleton(),
       ],
     );
   }
@@ -137,51 +135,6 @@ class _EnvironmentSkeleton extends StatelessWidget {
               ],
             ),
           ],
-        ],
-      ),
-    );
-  }
-}
-
-class _WaterSkeleton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return const DashboardCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _SkeletonHeader(width: AppSkeleton.waterHeaderWidth),
-          SizedBox(height: AppSpacing.s14),
-          Row(
-            children: [
-              SkeletonPill(
-                width: AppSkeleton.tankWidth,
-                height: AppSkeleton.tankHeight,
-              ),
-              SizedBox(width: AppSpacing.s16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SkeletonPill(
-                      width: AppSkeleton.waterLabelWidth,
-                      height: AppSkeleton.waterLabelHeight,
-                    ),
-                    SizedBox(height: AppSpacing.s8),
-                    SkeletonPill(
-                      width: AppSkeleton.waterFigureWidth,
-                      height: AppSkeleton.waterFigureHeight,
-                    ),
-                    SizedBox(height: AppSpacing.s10),
-                    SkeletonPill(
-                      width: AppSkeleton.waterCaptionWidth,
-                      height: AppSkeleton.waterCaptionHeight,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
         ],
       ),
     );

@@ -89,8 +89,8 @@ class HealthScoreResult {
 class GrowthHealthScore {
   static const Map<SensorKey, double> _weights = {
     SensorKey.soilMoisture: 0.50,
-    SensorKey.temperature: 0.30,
-    SensorKey.humidity: 0.20,
+    SensorKey.temperature: 0.20,
+    SensorKey.humidity: 0.30,
   };
 
   /// Computes a [HealthScoreResult] from the given [readings] and [config].
