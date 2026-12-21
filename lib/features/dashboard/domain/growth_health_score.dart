@@ -2,16 +2,16 @@ import 'package:lextari/features/dashboard/domain/sensor_key.dart';
 import 'package:lextari/features/dashboard/domain/sensor_reading.dart';
 
 /// Threshold ranges for Growth Health Score computation.
-/// Defaults are for fragile indoor plants. User-configurable per species.
+/// Defaults are for tropical indoor plants.
 class HealthConfig {
   /// Creates a [HealthConfig] with per-sensor min/max ranges.
   const HealthConfig({
-    this.soilMoistureMin = 40,
-    this.soilMoistureMax = 70,
-    this.temperatureMin = 18,
-    this.temperatureMax = 28,
-    this.humidityMin = 50,
-    this.humidityMax = 80,
+    this.soilMoistureMin = 30,
+    this.soilMoistureMax = 60,
+    this.temperatureMin = 20,
+    this.temperatureMax = 30,
+    this.humidityMin = 60,
+    this.humidityMax = 70,
   });
 
   /// Minimum acceptable soil moisture percentage.
@@ -35,19 +35,19 @@ class HealthConfig {
 
 /// Categorised health level used throughout the UI for colour-coding.
 enum HealthStatus {
-  /// Plant health is in the best possible range.
-  optimal,
+  /// Plant health is in the best possible range (90–100%).
+  excellent,
 
-  /// Plant health is acceptable but could improve.
+  /// Plant health is good (75–89%).
+  good,
+
+  /// Plant health is moderate and needs attention (50–74%).
   moderate,
 
-  /// Plant health is declining and needs attention.
-  caution,
+  /// Plant health is poor (25–49%).
+  poor,
 
-  /// Plant health is at a dangerous low.
-  danger,
-
-  /// Plant health is critically low and requires immediate action.
+  /// Plant health is critically low and requires immediate action (0–24%).
   critical,
 }
 
@@ -74,14 +74,14 @@ class HealthScoreResult {
   /// Timestamp when this score was computed.
   final DateTime computedAt;
 
-  /// Whether the score is critically low (below 30).
-  bool get isCritical => score < 30;
+  /// Whether the score is critically low (below 25).
+  bool get isCritical => score < 25;
 
-  /// Whether the score is in danger range (below 50).
+  /// Whether the score is in poor/critical range (below 50).
   bool get isDanger => score < 50;
 
-  /// Whether the score is optimal (80 or above).
-  bool get isOptimal => score >= 80;
+  /// Whether the score is excellent (90 or above).
+  bool get isOptimal => score >= 90;
 }
 
 /// Pure domain logic — zero Flutter imports, fully testable.
@@ -94,7 +94,7 @@ class GrowthHealthScore {
   };
 
   /// Computes a [HealthScoreResult] from the given [readings] and [config].
-  /// Uses a bell-curve scoring model weighted by each sensor's importance.
+  /// Uses stepped scoring bands weighted by each sensor's importance.
   static HealthScoreResult compute(
     Map<SensorKey, SensorReading> readings,
     HealthConfig config,
@@ -103,29 +103,17 @@ class GrowthHealthScore {
 
     final moisture = readings[SensorKey.soilMoisture]?.value;
     if (moisture != null) {
-      scores[SensorKey.soilMoisture] = _bellScore(
-        moisture,
-        config.soilMoistureMin,
-        config.soilMoistureMax,
-      );
+      scores[SensorKey.soilMoisture] = _soilScore(moisture) / 100.0;
     }
 
     final temp = readings[SensorKey.temperature]?.value;
     if (temp != null) {
-      scores[SensorKey.temperature] = _bellScore(
-        temp,
-        config.temperatureMin,
-        config.temperatureMax,
-      );
+      scores[SensorKey.temperature] = _temperatureScore(temp) / 100.0;
     }
 
     final humidity = readings[SensorKey.humidity]?.value;
     if (humidity != null) {
-      scores[SensorKey.humidity] = _bellScore(
-        humidity,
-        config.humidityMin,
-        config.humidityMax,
-      );
+      scores[SensorKey.humidity] = _humidityScore(humidity) / 100.0;
     }
 
     var totalWeight = 0.0;
@@ -146,19 +134,42 @@ class GrowthHealthScore {
     );
   }
 
-  /// Bell curve: 1.0 at midpoint, 0.0 at or beyond bounds.
-  static double _bellScore(double value, double min, double max) {
-    if (value < min || value > max) return 0;
-    final mid = (min + max) / 2;
-    final range = (max - min) / 2;
-    return 1.0 - (value - mid).abs() / range;
+  static double _temperatureScore(double temp) {
+    if (temp < 10) return 0;
+    if (temp < 15) return 30;
+    if (temp < 20) return 70;
+    if (temp <= 30) return 100;
+    if (temp <= 35) return 70;
+    if (temp <= 40) return 30;
+    return 0;
+  }
+
+  static double _humidityScore(double hum) {
+    if (hum < 30) return 0;
+    if (hum < 40) return 30;
+    if (hum < 50) return 60;
+    if (hum < 60) return 80;
+    if (hum <= 70) return 100;
+    if (hum <= 80) return 80;
+    if (hum <= 90) return 50;
+    return 20;
+  }
+
+  static double _soilScore(double soil) {
+    if (soil < 10) return 0;
+    if (soil < 20) return 30;
+    if (soil < 30) return 70;
+    if (soil <= 60) return 100;
+    if (soil <= 75) return 80;
+    if (soil <= 90) return 40;
+    return 10;
   }
 
   static HealthStatus _statusFrom(double score) => switch (score) {
-    >= 80 => HealthStatus.optimal,
-    >= 65 => HealthStatus.moderate,
-    >= 50 => HealthStatus.caution,
-    >= 30 => HealthStatus.danger,
+    >= 90 => HealthStatus.excellent,
+    >= 75 => HealthStatus.good,
+    >= 50 => HealthStatus.moderate,
+    >= 25 => HealthStatus.poor,
     _ => HealthStatus.critical,
   };
 }

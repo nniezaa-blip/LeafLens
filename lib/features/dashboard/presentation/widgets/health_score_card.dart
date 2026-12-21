@@ -120,17 +120,17 @@ class HealthScoreCard extends StatelessWidget {
   String _statusLabel() {
     if (!hasData) return 'No data';
     if (isStale) return 'Last known';
-    if (score >= 80) return 'Optimal';
-    if (score >= 65) return 'Moderate';
-    if (score >= 50) return 'Caution';
-    if (score >= 30) return 'Danger';
+    if (score >= 90) return 'Excellent';
+    if (score >= 75) return 'Good';
+    if (score >= 50) return 'Moderate';
+    if (score >= 25) return 'Poor';
     return 'Critical';
   }
 
   DashboardChipTone _scoreTone() {
     if (!hasData) return DashboardChipTone.idle;
     if (isStale) return DashboardChipTone.warn;
-    if (score >= 65) return DashboardChipTone.ok;
+    if (score >= 75) return DashboardChipTone.ok;
     if (score >= 50) return DashboardChipTone.warn;
     return DashboardChipTone.danger;
   }
